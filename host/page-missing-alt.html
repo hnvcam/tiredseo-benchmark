@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Missing Alt Text Test Page</title>
+  <meta name="description" content="A page with images that intentionally have no alt attribute.">
+  <link rel="canonical" href="https://tiredseo-benchmark.idealweek-net.workers.dev/page-missing-alt.html">
+</head>
+<body>
+  <h1>Missing Alt Text Test Page</h1>
+  <p>The two images below intentionally have no alt attribute. A scanner
+  should flag both as missing alt text (an accessibility and image-SEO
+  issue).</p>
+
+  <!-- INTENTIONAL ISSUE: no alt attribute at all -->
+  <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='120'><rect width='200' height='120' fill='%23cccccc'/></svg>" width="200" height="120">
+
+  <!-- INTENTIONAL ISSUE: empty alt is sometimes acceptable for decorative
+       images, but this one is content-bearing, so empty alt is still wrong -->
+  <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='120'><rect width='200' height='120' fill='%23999999'/></svg>" width="200" height="120" alt="">
+
+  <p><a href="index.html">Back home</a></p>
+</body>
+</html>

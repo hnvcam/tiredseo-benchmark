@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Canonical Conflict Test Page</title>
+  <meta name="description" content="This page's canonical tag intentionally points to an unrelated URL.">
+  <!-- INTENTIONAL ISSUE: canonical points to a different, unrelated page -->
+  <link rel="canonical" href="https://tiredseo-benchmark.idealweek-net.workers.dev/page-thin-content.html">
+</head>
+<body>
+  <h1>Canonical Conflict Test Page</h1>
+  <p>INTENTIONAL ISSUE: this page's canonical tag points to
+  page-thin-content.html instead of itself, even though the content is
+  completely different. A scanner should flag this as a canonical
+  mismatch/conflict, since it can cause the wrong page to be indexed.</p>
+  <p><a href="index.html">Back home</a></p>
+</body>
+</html>

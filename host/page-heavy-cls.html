@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Heavy CLS / Slow LCP Test Page</title>
+  <meta name="description" content="A page intentionally engineered to produce poor Cumulative Layout Shift and slow Largest Contentful Paint scores.">
+  <link rel="canonical" href="https://tiredseo-benchmark.idealweek-net.workers.dev/page-heavy-cls.html">
+  <style>
+    .banner { background:#333; color:#fff; padding:20px; text-align:center; }
+    .late-ad { background:#ffcc00; padding:40px; text-align:center; }
+  </style>
+</head>
+<body>
+  <h1>Heavy CLS / Slow LCP Test Page</h1>
+  <p>This page intentionally causes visual instability. Use with
+  WebPageTest or Lighthouse (throttled) rather than a plain load — CLS and
+  LCP need real timing/network conditions to measure meaningfully.</p>
+
+  <div class="banner">Top banner content (loads immediately)</div>
+
+  <!-- INTENTIONAL ISSUE: image with no width/height attributes reserved,
+       causes layout shift when it finishes loading -->
+  <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><rect width='600' height='400' fill='%23336699'/></svg>" alt="Large hero image with no reserved dimensions">
+
+  <p id="main-content">Main article content goes here. In a real-world
+  version of this test, this text block would be the Largest Contentful
+  Paint element, and its render should be delayed by an artificially large
+  inline resource or blocking script to simulate poor LCP.</p>
+
+  <div id="ad-slot"></div>
+
+  <script>
+    // INTENTIONAL ISSUE: content injected after a delay, with no reserved
+    // space, causing a late layout shift — a classic CLS culprit (e.g. late
+    // ad injection).
+    setTimeout(function () {
+      var ad = document.createElement('div');
+      ad.className = 'late-ad';
+      ad.textContent = 'Late-injected ad banner (causes layout shift)';
+      document.getElementById('ad-slot').appendChild(ad);
+    }, 1500);
+  </script>
+
+  <p><a href="index.html">Back home</a></p>
+</body>
+</html>

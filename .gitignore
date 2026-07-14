@@ -1,0 +1,6 @@
+node_modules/
+
+# Everything else is committed ON PURPOSE — including yaml/auto/, yaml/manual/
+# and evidence/. Those files ARE the benchmark: the raw, per-page, per-tool record
+# behind every number in RESULTS.md. A results table whose inputs are not published
+# is a press release.

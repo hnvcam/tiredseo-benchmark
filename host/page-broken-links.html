@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Broken Links Test Page</title>
+  <meta name="description" content="A page containing intentionally broken internal and external links.">
+  <link rel="canonical" href="https://tiredseo-benchmark.idealweek-net.workers.dev/page-broken-links.html">
+</head>
+<body>
+  <h1>Broken Links Test Page</h1>
+  <p>This page contains several intentionally broken links. A scanner should
+  flag each of these:</p>
+  <ul>
+    <li><a href="page-does-not-exist.html">Broken internal link (404 — target page does not exist)</a></li>
+    <li><a href="https://example.org/this-definitely-does-not-exist-9x8z7">Broken external link (404)</a></li>
+    <li><a href="ftp://old-server-example/file.doc">Malformed/unsupported protocol link</a></li>
+    <li><a href="   ">Empty/whitespace-only href</a></li>
+    <li><a href="redirect-hop-1">Link through a 3-hop 301 redirect chain</a></li>
+  </ul>
+  <p><a href="index.html">Back home</a></p>
+</body>
+</html>

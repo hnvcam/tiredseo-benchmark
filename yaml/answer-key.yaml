@@ -1,0 +1,178 @@
+# ---------------------------------------------------------------------------
+# THE ANSWER KEY — the 14 bugs deliberately built into the fixture site.
+#
+# This is the machine-readable twin of ANSWER-KEY.md. The compose script reads
+# THIS file; the markdown exists so a human can audit it. If they ever disagree,
+# the markdown is wrong — fix it.
+#
+# `match` patterns are case-insensitive regexes run over the VERBATIM text a
+# tool produced. They are deliberately GENEROUS: if a tool's wording plausibly
+# refers to the seeded bug, it scores the point. A benchmark published by the
+# vendor of one of the tools has exactly one way to be credible, and that is to
+# resolve every ambiguity in the competitor's favour.
+# ---------------------------------------------------------------------------
+fixture:
+  origin: https://tiredseo-benchmark.idealweek-net.workers.dev
+  # The clean page. It has NO seeded bugs, and it is not decoration: anything a
+  # tool reports here is a FALSE POSITIVE. A tool that flags everything catches
+  # everything, and without this page you could not tell that apart from skill.
+  control_page: page-clean-control.html
+  pages:
+    - index.html
+    - page-missing-title.html
+    - page-duplicate-title-a.html
+    - page-duplicate-title-b.html
+    - page-broken-links.html
+    - page-noindex.html
+    - page-thin-content.html
+    - page-canonical-conflict.html
+    - page-missing-alt.html
+    - page-heavy-cls.html
+    - page-clean-control.html
+    # Not a file — a URL that 301s three times before landing on the control
+    # page. It is scanned like any other page so every tool gets the same shot
+    # at reporting the chain.
+    - redirect-hop-1
+
+# Flags that are OUT OF SCOPE for the false-positive count, for EVERY tool,
+# ours included. The fixture is a classic-SEO answer key: it never modelled
+# structured data, llms.txt or social meta as pass/fail, so nobody is charged
+# for mentioning them on the control page.
+out_of_scope_on_control: 'structured data|schema|json-?ld|llms\.txt|rich results|microdata|open ?graph|social media meta'
+
+issues:
+  - key: missing-title
+    page: page-missing-title.html
+    category: on-page
+    description: Page has no <title> tag at all.
+    match:
+      - 'title tag'
+      - 'missing.{0,15}title'
+      - 'no title'
+
+  - key: duplicate-title
+    page: page-duplicate-title-a.html
+    category: on-page
+    description: >-
+      The identical <title> appears on two different pages
+      (page-duplicate-title-a.html and -b.html).
+    # A single-page checker CANNOT see this — it needs both pages. Tools that
+    # audit one URL at a time are expected to miss it, and that is a fair miss,
+    # not a trick: the bug genuinely is invisible from one page.
+    match:
+      - 'duplicate.{0,20}title'
+
+  - key: duplicate-meta-description
+    page: page-duplicate-title-a.html
+    category: on-page
+    description: The identical meta description appears on those same two pages.
+    match:
+      - 'duplicate.{0,20}(meta|description)'
+
+  - key: broken-internal-link
+    page: page-broken-links.html
+    category: technical
+    description: Links to /page-does-not-exist.html, which returns a real 404.
+    match:
+      - 'broken.{0,15}link'
+      - '404'
+      - 'dead link'
+
+  - key: broken-external-link
+    page: page-broken-links.html
+    category: technical
+    description: >-
+      Links to https://example.org/this-definitely-does-not-exist-9x8z7, an
+      off-site URL that 404s. example.org is IANA-reserved and stable.
+    match:
+      - 'broken.{0,15}(external )?link'
+      - 'external.{0,15}(404|broken)'
+
+  - key: malformed-link
+    page: page-broken-links.html
+    category: technical
+    description: An ftp:// protocol link and an empty href="".
+    match:
+      - 'empty (href|link)'
+      - 'malformed'
+      - 'invalid.{0,10}(link|url|href)'
+
+  - key: noindex-in-sitemap
+    page: page-noindex.html
+    category: indexing
+    description: >-
+      The page carries a noindex robots meta tag, yet it is listed in
+      sitemap.xml — the site tells Google both "index this" and "do not".
+    match:
+      - 'noindex'
+      - 'not indexable'
+      - 'blocked from indexing'
+
+  - key: thin-content
+    page: page-thin-content.html
+    category: content
+    description: Almost no body text (thin content).
+    match:
+      - 'thin content'
+      - '(too )?(little|low|insufficient).{0,15}(text|content|word)'
+      - 'word count'
+
+  - key: robots-blocked-in-sitemap
+    page: page-thin-content.html
+    category: indexing
+    description: >-
+      The page is Disallowed in robots.txt, yet it is listed in sitemap.xml.
+      Same contradiction as noindex-in-sitemap, by a different mechanism.
+    match:
+      - 'blocked by robots'
+      - 'robots\.txt.{0,25}(block|disallow)'
+      - 'sitemap.{0,30}(blocked|disallow)'
+
+  - key: canonical-conflict
+    page: page-canonical-conflict.html
+    category: indexing
+    description: >-
+      The canonical tag points at a different, unrelated page — telling search
+      engines to credit the wrong URL.
+    match:
+      - 'canonical'
+
+  - key: missing-alt
+    page: page-missing-alt.html
+    category: on-page
+    description: Content images with missing or empty alt attributes.
+    match:
+      - 'alt (attribute|text|tag)'
+      - 'image.{0,15}alt'
+
+  - key: cls-unreserved-image
+    page: page-heavy-cls.html
+    category: performance
+    description: >-
+      An image with no width/height, so the layout jumps when it loads.
+    match:
+      - 'layout shift|CLS'
+      - '(width|height|dimension).{0,20}(image|img)'
+      - 'image.{0,20}(dimension|size)'
+
+  - key: cls-late-injection
+    page: page-heavy-cls.html
+    category: performance
+    description: >-
+      Content injected by setTimeout after load, with no space reserved for it —
+      the page visibly shoves itself around.
+    match:
+      - 'layout shift|CLS'
+
+  - key: redirect-chain
+    page: redirect-hop-1
+    category: technical
+    description: >-
+      The URL reaches its destination through three consecutive 301 redirects.
+      Requires a real server, which is why the fixture is deployed rather than
+      opened from disk.
+    match:
+      - 'redirect chain'
+      - 'chain of redirects'
+      - 'redirect.{0,15}(hop|chain)'
+      - 'multiple redirects'

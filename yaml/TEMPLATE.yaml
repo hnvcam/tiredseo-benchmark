@@ -1,0 +1,62 @@
+# Copy this file to yaml/results/<tool-id>.yaml and fill it in.
+# One file per tool. That file is the tool's whole result.
+
+tool: <tool-id>                    # must match an id in tools.yaml
+collection: manual                 # manual = a human ran it. auto = a script did.
+scanned_on: <YYYY-MM-DD>
+
+# How many of the 12 fixture pages you actually got through.
+# Fewer than 12 -> the tool is marked "partial" in the table, because it cannot
+# have missed a bug on a page it never saw.
+pages_scanned: 12
+
+# ── THE 14 BUGS ──
+#
+# caught: true   the tool reported this bug.
+# caught: false  it did not.
+#
+# quote: the tool's EXACT words, copy-pasted. Required when caught: true.
+#        This is the evidence. Without it, "caught" is just your opinion.
+#
+# What counts as caught: the tool says something about that bug on that page.
+# Its wording does not have to match ours — "Missing page title", "No <title>
+# tag", "Title tag is empty" all count. If you would accept it as a report of
+# the bug when reading it as a user, it counts.
+#
+# What does NOT count:
+#   - a passing check ("Title tag: OK") — that is the tool saying the opposite
+#   - generic advice not about this page ("Tip: every page should have a title")
+#   - the tool's own marketing copy that happens to mention the words
+#
+# See ANSWER-KEY.md for what each bug is and which page it lives on.
+
+bugs:
+  missing-title:              { caught: false, quote: null }
+  duplicate-title:            { caught: false, quote: null }
+  duplicate-meta-description: { caught: false, quote: null }
+  broken-internal-link:       { caught: false, quote: null }
+  broken-external-link:       { caught: false, quote: null }
+  malformed-link:             { caught: false, quote: null }
+  noindex-in-sitemap:         { caught: false, quote: null }
+  thin-content:               { caught: false, quote: null }
+  robots-blocked-in-sitemap:  { caught: false, quote: null }
+  canonical-conflict:         { caught: false, quote: null }
+  missing-alt:                { caught: false, quote: null }
+  cls-unreserved-image:       { caught: false, quote: null }
+  cls-late-injection:         { caught: false, quote: null }
+  redirect-chain:             { caught: false, quote: null }
+
+# ── FALSE POSITIVES ──
+#
+# Everything the tool reported about page-clean-control.html.
+# That page has NO bugs, so anything it says there, it invented.
+#
+# Copy each one verbatim. Leave the list empty if it reported nothing.
+# Skip flags about structured data / schema / llms.txt / social meta —
+# those are out of scope for every tool, including ours.
+false_positives:
+  - "<exact wording of anything it flagged on the clean page>"
+
+# Anything odd: a page you could not scan, a limit you hit, a grade you had to
+# interpret. Otherwise null.
+notes: null

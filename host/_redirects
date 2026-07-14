@@ -1,0 +1,4 @@
+/redirect-hop-1 /redirect-hop-2 301
+/redirect-hop-2 /redirect-hop-3 301
+/redirect-hop-3 /page-clean-control.html 301
+/ /index.html 200

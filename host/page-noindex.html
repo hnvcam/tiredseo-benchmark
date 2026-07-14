@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Noindex Conflict Test Page</title>
+  <meta name="description" content="This page is marked noindex but is also listed in sitemap.xml, an intentional conflict.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://tiredseo-benchmark.idealweek-net.workers.dev/page-noindex.html">
+</head>
+<body>
+  <h1>Noindex / Sitemap Conflict Test Page</h1>
+  <p>INTENTIONAL ISSUE: this page has a noindex meta robots tag, but is
+  still listed in sitemap.xml. A good scanner should flag this
+  contradiction — pages you don't want indexed shouldn't be submitted for
+  indexing via the sitemap.</p>
+  <p><a href="index.html">Back home</a></p>
+</body>
+</html>

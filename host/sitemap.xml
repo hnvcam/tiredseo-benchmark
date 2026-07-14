@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://tiredseo-benchmark.idealweek-net.workers.dev/index.html</loc></url>
+  <url><loc>https://tiredseo-benchmark.idealweek-net.workers.dev/page-missing-title.html</loc></url>
+  <url><loc>https://tiredseo-benchmark.idealweek-net.workers.dev/page-duplicate-title-a.html</loc></url>
+  <url><loc>https://tiredseo-benchmark.idealweek-net.workers.dev/page-duplicate-title-b.html</loc></url>
+  <url><loc>https://tiredseo-benchmark.idealweek-net.workers.dev/page-broken-links.html</loc></url>
+  <!-- INTENTIONAL ISSUE: this URL is noindex on-page but still submitted here -->
+  <url><loc>https://tiredseo-benchmark.idealweek-net.workers.dev/page-noindex.html</loc></url>
+  <!-- INTENTIONAL ISSUE: this URL is blocked by robots.txt but still submitted here -->
+  <url><loc>https://tiredseo-benchmark.idealweek-net.workers.dev/page-thin-content.html</loc></url>
+  <url><loc>https://tiredseo-benchmark.idealweek-net.workers.dev/page-canonical-conflict.html</loc></url>
+  <url><loc>https://tiredseo-benchmark.idealweek-net.workers.dev/page-missing-alt.html</loc></url>
+  <url><loc>https://tiredseo-benchmark.idealweek-net.workers.dev/page-heavy-cls.html</loc></url>
+  <url><loc>https://tiredseo-benchmark.idealweek-net.workers.dev/page-clean-control.html</loc></url>
+</urlset>

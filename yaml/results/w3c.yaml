@@ -1,0 +1,52 @@
+tool: w3c
+collection: auto
+scanned_on: 2026-07-13
+pages_scanned: 12
+bugs:
+  missing-title:
+    caught: false
+    quote: null
+  duplicate-title:
+    caught: false
+    quote: null
+  duplicate-meta-description:
+    caught: false
+    quote: null
+  broken-internal-link:
+    caught: false
+    quote: null
+  broken-external-link:
+    caught: false
+    quote: null
+  malformed-link:
+    caught: false
+    quote: null
+  noindex-in-sitemap:
+    caught: false
+    quote: null
+  thin-content:
+    caught: false
+    quote: null
+  robots-blocked-in-sitemap:
+    caught: false
+    quote: null
+  canonical-conflict:
+    caught: false
+    quote: null
+  missing-alt:
+    caught: false
+    quote: null
+  cls-unreserved-image:
+    caught: false
+    quote: null
+  cls-late-injection:
+    caught: false
+    quote: null
+  redirect-chain:
+    caught: false
+    quote: null
+false_positives:
+  - "Bad value “data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300'
+    height='200'><rect width='300' height='200' fill='%2366aa66'/></svg>” for attribute “src” on
+    element “img”: Illeg"
+notes: null

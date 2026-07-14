@@ -1,0 +1,83 @@
+tool: seositecheckup
+collection: auto
+scanned_on: 2026-07-13
+pages_scanned: 12
+bugs:
+  missing-title:
+    caught: true
+    quote: "Meta Title Test: This webpage is not using a title tag! A missing or poor title tag (that
+      does not target important keywords or phrases) will make it difficult for your page to rank
+      well in search engines."
+  duplicate-title:
+    caught: false
+    quote: null
+  duplicate-meta-description:
+    caught: false
+    quote: null
+  broken-internal-link:
+    caught: false
+    quote: null
+  broken-external-link:
+    caught: false
+    quote: null
+  malformed-link:
+    caught: false
+    quote: null
+  noindex-in-sitemap:
+    caught: true
+    quote: "Noindex Tag Test: This webpage is using the noindex meta tag! This means that it will be
+      read but not indexed by search engines."
+  thin-content:
+    caught: false
+    quote: null
+  robots-blocked-in-sitemap:
+    caught: false
+    quote: null
+  canonical-conflict:
+    caught: true
+    quote: 'URL Canonicalization Test: <a
+      href="https://tiredseo-benchmark.idealweek-net.workers.dev/page-canonical-conflict.html"
+      rel="nofollow"
+      target="_blank">https://tiredseo-benchmark.idealweek-net.workers.dev/page-canonical-conflict.html</a>
+      and <a href="https://www.tiredseo-benchmark.idealweek-net.worker'
+  missing-alt:
+    caught: true
+    quote: 'Image Alt Test: This webpage is using "img" tags with empty or missing "alt" attribute!'
+  cls-unreserved-image:
+    caught: false
+    quote: null
+  cls-late-injection:
+    caught: false
+    quote: null
+  redirect-chain:
+    caught: true
+    quote: "URL Redirects Test: This URL performed 3 redirects! Avoid chained redirects if possible, as
+      this may cause search engine indexing problems and adversely affect site loading time."
+false_positives:
+  - "Meta Description Test: This webpage is using a meta description tag with a length of
+    <strong>112 characters</strong>. We recommend using well-written and inviting meta descriptions
+    with a length <stro"
+  - "Google Analytics Test: A Google Analytics script is not detected on this page. While there are
+    several tools available to monitor your site's visitors and traffic sources, Google Analytics is
+    a free, "
+  - "Favicon Test: This website either doesn't have a favicon or this has not been referenced
+    correctly!"
+  - "Backlinks Test: We didn't find any backlinks for this domain! Quality backlinks from websites
+    relevant to your topic/niche are critical for strong search engine rankings."
+  - 'URL Canonicalization Test: <a
+    href="https://tiredseo-benchmark.idealweek-net.workers.dev/page-clean-control.html"
+    rel="nofollow" target="_blank">https://tiredseo-benchmark.idealweek-net.workers.dev/pa'
+  - "HSTS Test: This webpage is not using the <strong>Strict-Transport-Security</strong> header!
+    This is a security header that was created as a way to force the browser to use secure
+    connections when a si"
+  - "Meta Viewport Test: This webpage does not have a viewport meta tag! Add a viewport meta tag to
+    optimize your webpage for mobile screens."
+  - "Media Query Responsive Test: This webpage is not using CSS media queries. We recommend the use
+    of this technique in order to implement responsive design functionalities."
+  - "SPF Records Test: This DNS server is not using an SPF record! SPF (Sender Policy Framework)
+    allows administrators to specify which hosts are allowed to send mail from a given domain by
+    creating a spec"
+  - "Ads.txt Validation Test: This website doesn't use an ads.txt file! Ads.txt is a text file that
+    contains a list of Authorized Digital Sellers. The purpose of ads.txt files is to give
+    advertisers and ad"
+notes: null

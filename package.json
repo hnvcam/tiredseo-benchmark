@@ -1,0 +1,17 @@
+{
+  "name": "tiredseo-benchmark",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A reproducible SEO-tool benchmark: a deliberately broken website with a published answer key, and the scripts + manual procedures to score any tool against it.",
+  "scripts": {
+    "collect": "node scripts/collect.mjs",
+    "new-entry": "node scripts/new-entry.mjs",
+    "validate": "node scripts/validate.mjs",
+    "compose": "node scripts/compose.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0",
+    "yaml": "^2.6.0"
+  }
+}

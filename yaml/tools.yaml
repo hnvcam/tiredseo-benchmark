@@ -1,0 +1,168 @@
+# ---------------------------------------------------------------------------
+# EVERY TOOL WE LOOKED AT — including the ones we could not use, and why.
+#
+# The `excluded` list is not a footnote, it is the point. A benchmark that
+# quietly omits the tools it failed to drive is rigged: the reader assumes the
+# missing tool was never considered, when in fact it refused us. So every tool
+# we touched appears here, in one of three buckets, with its reason.
+#
+# THE LINE WE DREW: a tool is in scope if a human or a script can run it with no
+# payment and no subscription. A FREE ACCOUNT is in scope. A credit card, a
+# trial funnel, or a paid plan is not.
+#
+# That line is applied to TiredSEO exactly as it is applied to everyone else —
+# our own row needs a free account too, and it is collected from the same public
+# product, through the same public UI, with no privileged API and no internal
+# access. If we had exempted ourselves from our own rule, none of the rest would
+# matter.
+#
+# Two of the entries below are REFEREES (`role: referee`), not competitors: the
+# W3C validator and PageSpeed Insights. They do not sell an SEO audit — they are
+# authoritative on one axis each (HTML validity, Core Web Vitals), and on that
+# axis they judge US. They are reported in their own section, because ranking the
+# W3C validator by SEO recall would be exactly as dishonest as ranking ourselves
+# by HTML validity, just in the other direction.
+# ---------------------------------------------------------------------------
+
+# Driven start-to-finish by `npm run collect`. No human in the loop.
+auto:
+  - id: seositecheckup
+    name: SEO Site Checkup
+    url: https://seositecheckup.com
+    account: none
+    kind: api
+    daily_budget: null
+    notes: >-
+      The only tool driven by API rather than by browser, and it is not a
+      shortcut: its API takes no key and no login, and its UI actively lies.
+      Its landing page displays "0/100 · 52 Passed · 10 Failed" as static
+      marketing decoration, and its live report shows "SEO SCORE 100/100" while
+      the audit is still at 7% complete. A DOM scraper reads either of those and
+      records a confident, fabricated number. The per-check statuses from the API
+      are the only signal that means what it says.
+
+  - id: seobility
+    name: Seobility SEO Checker
+    url: https://www.seobility.net/en/seocheck/
+    account: none
+    kind: browser
+    daily_budget: 3
+    notes: >-
+      Free tier is 3 checks per day per IP, so a full 12-page run CANNOT finish
+      in one day. Results are cached per page; re-run tomorrow and it resumes.
+      Until it completes, its row is labelled partial — a partial tool's recall
+      is a floor, not a score. Do not quote it as a win.
+
+  - id: pagespeed
+    name: Google PageSpeed Insights (Lighthouse)
+    url: https://pagespeed.web.dev
+    account: none
+    kind: browser
+    daily_budget: null
+    # A REFEREE, not a competitor. Reported separately: ranking it on SEO recall
+    # would be as dishonest as ranking ourselves on HTML validity.
+    role: referee
+    notes: >-
+      A referee, not a competitor. It does not sell an SEO audit; it is
+      authoritative on Core Web Vitals, which is the axis where it judges US —
+      it is the ground truth for the layout-shift bugs.
+
+  - id: w3c
+    name: W3C Nu HTML Checker
+    url: https://validator.w3.org/nu/
+    account: none
+    kind: api
+    daily_budget: null
+    role: referee
+    notes: >-
+      The other referee. Authoritative on HTML validity. When it disagrees with
+      us about the markup, we are wrong.
+
+# Cannot be scripted — a human must click through a CAPTCHA, a bot wall, or a
+# login. Collected by hand, following guides/<id>.md, into yaml/manual/<id>/.
+# The data is every bit as real; it just costs a person's time.
+manual:
+  - id: tiredseo
+    name: TiredSEO
+    url: https://tiredseo.com
+    account: free
+    guide: guides/tiredseo.md
+    blocks: none
+    notes: >-
+      Ours — and hand-collected, through the public product UI, exactly like
+      every other tool in this list. TiredSEO does NOT block automation, so this
+      one sits in the manual bucket for a different reason than the others: a
+      scripted adapter is not written yet. Until it is, our own row is produced
+      by the slower, more conservative procedure rather than by a privileged
+      path, which is the only version of this that is worth publishing. There is
+      no internal API here and no private access: a stranger with a browser and
+      a free signup can reproduce our column. The one thing an account buys is
+      volume — the anonymous funnel allows ONE free scan per IP, for life, and
+      the fixture is 12 pages.
+
+  - id: seoptimer
+    name: SEOptimer
+    url: https://www.seoptimer.com/
+    account: none
+    guide: guides/seoptimer.md
+    blocks: bot_wall
+    notes: >-
+      Cloudflare "Verifying you are human" interstitial, and a 403 to automation
+      — on the landing page, before any form. A human passes it without noticing.
+
+  - id: smallseotools
+    name: Small SEO Tools
+    url: https://smallseotools.com/website-seo-score-checker/
+    account: none
+    guide: guides/smallseotools.md
+    blocks: captcha
+    notes: >-
+      reCAPTCHA image challenge on submit ("select all images with crosswalks").
+      We do not solve CAPTCHAs, so a human solves it.
+
+  - id: woorank
+    name: WooRank
+    url: https://www.woorank.com/
+    account: none
+    guide: guides/woorank.md
+    blocks: bot_wall
+    notes: 'Bare "403 Forbidden" to automation — no page content at all.'
+
+  - id: ahrefs
+    name: Ahrefs Website Checker
+    url: https://ahrefs.com/website-checker
+    account: free
+    guide: guides/ahrefs.md
+    blocks: login_wall
+    notes: >-
+      Free account required ("Continue with Google / Continue with Email"). No
+      card, so it is in scope under the same rule that lets us use a free account
+      for our own row.
+
+  - id: ubersuggest
+    name: Ubersuggest / Neil Patel SEO Analyzer
+    url: https://neilpatel.com/seo-analyzer/
+    account: free
+    guide: guides/ubersuggest.md
+    blocks: domain_level
+    notes: >-
+      NOT blocked — it runs fine in a real browser. It is hand-collected for a
+      different reason: it is DOMAIN-level. It rewrites any deep URL to
+      ?website=<host> and discards the path, so it audits "the site" and can
+      never be scored per-page against a per-page answer key. It gets its own
+      clearly-labelled site-level table and is kept OUT of the main recall
+      comparison, because scoring it there would be comparing two different
+      things.
+
+# Out of scope by the rule at the top of this file. Listed, with the reason, so
+# nobody has to wonder whether we hid an unflattering result.
+excluded:
+  - id: sitechecker
+    name: Sitechecker
+    url: https://sitechecker.pro/seo-audit/
+    reason: subscription
+    detail: >-
+      The URL submits and the audit runs, then a "Start 14-day free trial —
+      create account" modal covers the report. The results are behind a trial
+      funnel, which is the one thing our rule excludes. Not a judgement on the
+      tool: it is simply not free to reproduce.

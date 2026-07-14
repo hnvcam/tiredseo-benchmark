@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SEO Tool Test Fixture Site — Home</title>
+  <meta name="description" content="A small test site with intentionally seeded, documented SEO issues for benchmarking SEO scanning tools.">
+  <link rel="canonical" href="https://tiredseo-benchmark.idealweek-net.workers.dev/index.html">
+</head>
+<body>
+  <h1>SEO Tool Test Fixture Site</h1>
+  <p>This site exists purely to benchmark SEO scanning/fixing tools. Every
+  page here has known, documented issues (or, in the control page's case,
+  no issues at all). See ANSWER-KEY.md for the full list of what should be
+  detected on each page.</p>
+
+  <nav>
+    <ul>
+      <li><a href="page-missing-title.html">Missing title tag</a></li>
+      <li><a href="page-duplicate-title-a.html">Duplicate title/meta (page A)</a></li>
+      <li><a href="page-duplicate-title-b.html">Duplicate title/meta (page B)</a></li>
+      <li><a href="page-broken-links.html">Broken / dead links</a></li>
+      <li><a href="page-noindex.html">Noindex page (also listed in sitemap — conflict)</a></li>
+      <li><a href="page-thin-content.html">Thin content</a></li>
+      <li><a href="page-canonical-conflict.html">Canonical conflict</a></li>
+      <li><a href="page-missing-alt.html">Missing image alt text</a></li>
+      <li><a href="page-heavy-cls.html">Poor CLS / heavy layout shift</a></li>
+      <li><a href="page-clean-control.html">Clean control page (no issues — false-positive test)</a></li>
+      <li><a href="page-does-not-exist.html">Intentionally broken internal link (404 target)</a></li>
+    </ul>
+  </nav>
+</body>
+</html>

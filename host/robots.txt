@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /page-thin-content.html
+Allow: /
+
+Sitemap: https://tiredseo-benchmark.idealweek-net.workers.dev/sitemap.xml
